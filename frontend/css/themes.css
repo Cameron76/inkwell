@@ -1,0 +1,275 @@
+/* Morandi Palette 1: Oat Linen (燕麦奶灰 - Default) */
+    :root, html[data-accent="oat"] {
+      --background: #F4F1EC;
+      --foreground: #2F2B27;
+      --card: #FAF8F5;
+      --sidebar: #ECE7DF;
+      --header-bg: rgba(244, 241, 236, 0.90);
+      --muted: #E6E0D6;
+      --muted-foreground: #787067;
+      --border: #DDD5C9;
+      --primary: #6E6259;
+      --primary-foreground: #FAF8F5;
+      --primary-soft: rgba(110, 98, 89, 0.13);
+      --ring: #6E6259;
+    }
+    html.dark, html.dark[data-accent="oat"] {
+      --background: #1C1A18;
+      --foreground: #EDE8E1;
+      --card: #24211E;
+      --sidebar: #161412;
+      --header-bg: rgba(28, 26, 24, 0.90);
+      --muted: #2E2A26;
+      --muted-foreground: #A69D93;
+      --border: #3A3530;
+      --primary: #B8A99A;
+      --primary-foreground: #1C1A18;
+      --primary-soft: rgba(184, 169, 154, 0.18);
+      --ring: #B8A99A;
+    }
+
+    /* Morandi Palette 2: Mist Blue (雾霾灰蓝) */
+    html[data-accent="mist"] {
+      --background: #EEF2F5;
+      --foreground: #24303B;
+      --card: #F7F9FB;
+      --sidebar: #E3E9EE;
+      --header-bg: rgba(238, 242, 245, 0.90);
+      --muted: #DCE4EA;
+      --muted-foreground: #627282;
+      --border: #CCD6DF;
+      --primary: #5B768E;
+      --primary-foreground: #F8FAFC;
+      --primary-soft: rgba(91, 118, 142, 0.14);
+      --ring: #5B768E;
+    }
+    html.dark[data-accent="mist"] {
+      --background: #151B20;
+      --foreground: #E5ECF2;
+      --card: #1C242B;
+      --sidebar: #101519;
+      --header-bg: rgba(21, 27, 32, 0.90);
+      --muted: #253039;
+      --muted-foreground: #92A4B4;
+      --border: #313F4B;
+      --primary: #8BA8C2;
+      --primary-foreground: #12181D;
+      --primary-soft: rgba(139, 168, 194, 0.18);
+      --ring: #8BA8C2;
+    }
+
+    /* Morandi Palette 3: Sage Olive (豆沙灰绿) */
+    html[data-accent="sage"] {
+      --background: #EFF2ED;
+      --foreground: #273128;
+      --card: #F8FAF7;
+      --sidebar: #E4EAE1;
+      --header-bg: rgba(239, 242, 237, 0.90);
+      --muted: #DCE4D8;
+      --muted-foreground: #647365;
+      --border: #CDD7C8;
+      --primary: #667B68;
+      --primary-foreground: #F8FAF7;
+      --primary-soft: rgba(102, 123, 104, 0.14);
+      --ring: #667B68;
+    }
+    html.dark[data-accent="sage"] {
+      --background: #161B17;
+      --foreground: #E7EEE7;
+      --card: #1D241E;
+      --sidebar: #111612;
+      --header-bg: rgba(22, 27, 23, 0.90);
+      --muted: #263028;
+      --muted-foreground: #95A697;
+      --border: #344136;
+      --primary: #93AE96;
+      --primary-foreground: #131814;
+      --primary-soft: rgba(147, 174, 150, 0.18);
+      --ring: #93AE96;
+    }
+
+    /* Morandi Palette 4: Dusty Taro (烟灰香芋) */
+    html[data-accent="taro"] {
+      --background: #F3F0F5;
+      --foreground: #2F2836;
+      --card: #FAF8FC;
+      --sidebar: #EAE4EE;
+      --header-bg: rgba(243, 240, 245, 0.90);
+      --muted: #E3DBE8;
+      --muted-foreground: #746980;
+      --border: #D5CADD;
+      --primary: #7F6E8E;
+      --primary-foreground: #FAF8FC;
+      --primary-soft: rgba(127, 110, 142, 0.14);
+      --ring: #7F6E8E;
+    }
+    html.dark[data-accent="taro"] {
+      --background: #1A171E;
+      --foreground: #ECE7F2;
+      --card: #221E28;
+      --sidebar: #141117;
+      --header-bg: rgba(26, 23, 30, 0.90);
+      --muted: #2C2734;
+      --muted-foreground: #A69BB3;
+      --border: #3B3445;
+      --primary: #AE9BC0;
+      --primary-foreground: #17141B;
+      --primary-soft: rgba(174, 155, 192, 0.18);
+      --ring: #AE9BC0;
+    }
+
+    /* Morandi Palette 5: Terracotta Clay (陶土暖橘) */
+    html[data-accent="clay"] {
+      --background: #F6F0EA;
+      --foreground: #362822;
+      --card: #FCF9F6;
+      --sidebar: #EFE5DC;
+      --header-bg: rgba(246, 240, 234, 0.90);
+      --muted: #E9DDD2;
+      --muted-foreground: #7E6A60;
+      --border: #DDD0C3;
+      --primary: #A66E58;
+      --primary-foreground: #FCF9F6;
+      --primary-soft: rgba(166, 110, 88, 0.14);
+      --ring: #A66E58;
+    }
+    html.dark[data-accent="clay"] {
+      --background: #1D1715;
+      --foreground: #F2EAE4;
+      --card: #261F1C;
+      --sidebar: #161110;
+      --header-bg: rgba(29, 23, 21, 0.90);
+      --muted: #312824;
+      --muted-foreground: #B09C91;
+      --border: #423630;
+      --primary: #CC947D;
+      --primary-foreground: #1A1412;
+      --primary-soft: rgba(204, 148, 125, 0.18);
+      --ring: #CC947D;
+    }
+
+    /* Morandi Palette 6: Dried Rose (干枯玫瑰) */
+    html[data-accent="rose"] {
+      --background: #F6F0F1;
+      --foreground: #35272A;
+      --card: #FCF9F9;
+      --sidebar: #EFE5E7;
+      --header-bg: rgba(246, 240, 241, 0.90);
+      --muted: #E9DCDE;
+      --muted-foreground: #7C686D;
+      --border: #DCCCD0;
+      --primary: #9E6B73;
+      --primary-foreground: #FCF9F9;
+      --primary-soft: rgba(158, 107, 115, 0.14);
+      --ring: #9E6B73;
+    }
+    html.dark[data-accent="rose"] {
+      --background: #1D1618;
+      --foreground: #F2E8EA;
+      --card: #261D20;
+      --sidebar: #161112;
+      --header-bg: rgba(29, 22, 24, 0.90);
+      --muted: #32262A;
+      --muted-foreground: #AF9AA0;
+      --border: #433439;
+      --primary: #C6939B;
+      --primary-foreground: #1A1315;
+      --primary-soft: rgba(198, 147, 155, 0.18);
+      --ring: #C6939B;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "rlig" 1, "calt" 1;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+    .sh-sidebar {
+      background-color: var(--sidebar);
+      border-color: var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .sh-header {
+      background-color: var(--header-bg);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .sh-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .sh-pill-active {
+      background-color: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    .sh-muted { background-color: var(--muted); }
+    .sh-border { border-color: var(--border); }
+    .sh-primary-bg { background-color: var(--primary); color: var(--primary-foreground); }
+    .sh-primary-text { color: var(--primary); }
+    .sh-primary-soft { background-color: var(--primary-soft); color: var(--primary); }
+    .sh-btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .sh-btn-primary:hover { opacity: 0.9; }
+    .sh-btn-outline {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    }
+    .sh-btn-outline:hover { background-color: var(--muted); }
+    .sh-input {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    }
+    .sh-input:focus {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 1px var(--ring);
+    }
+    input[type="checkbox"] { accent-color: var(--primary); }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.22); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(113, 113, 122, 0.4); }
+
+    mark.hl {
+      background: var(--primary-soft);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    .reader-prose p { margin-bottom: 1.1rem; line-height: 1.82; }
+    .reader-prose blockquote {
+      border-left: 2px solid var(--primary);
+      padding-left: 1rem;
+      color: var(--muted-foreground);
+      margin: 1rem 0;
+    }
+    .reader-prose img {
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      margin: 1rem 0;
+      max-height: 360px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .fade-in { animation: fadeIn 0.15s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Semantic Morandi utility classes (eliminates hardcoded zinc neutrals) */
+    .sh-text-fg { color: var(--foreground); }
+    .sh-text-muted { color: var(--muted-foreground); }
+    .sh-text-subtle { color: var(--muted-foreground); opacity: 0.78; }
+    .sh-hover-muted:hover { background-color: var(--muted); }

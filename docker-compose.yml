@@ -1,0 +1,20 @@
+services:
+  inkwell-kb:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: inkwell-kb
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATA_DIR=/data
+      - SERVE_FRONTEND=true
+      - CORS_ORIGIN=*
+    volumes:
+      - inkwell_data:/data
+
+volumes:
+  inkwell_data:
