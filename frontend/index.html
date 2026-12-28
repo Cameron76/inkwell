@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-accent="oat">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell KB · Personal Knowledge Base</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/themes.css" />
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+ <!-- Mobile Topbar -->
+ <header class="lg:hidden sticky top-0 z-30 sh-header backdrop-blur border-b sh-border px-4 h-14 flex items-center justify-between">
+ <div class="flex items-center gap-2.5">
+ <button type="button" data-action="toggle-mobile-menu" class="p-1.5 -ml-1.5 rounded-md sh-hover-muted " title="Menu">
+ <i data-lucide="panel-left" class="w-4 h-4"></i>
+ </button>
+ <span id="mobile-brand-title" class="font-semibold text-sm tracking-tight">个人知识库</span>
+ </div>
+ <div class="flex items-center gap-1.5">
+ <button type="button" data-action="open-theme-modal" class="h-8 w-8 rounded-md sh-btn-outline flex items-center justify-center" title="Theme">
+ <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+ </button>
+ <button type="button" data-action="open-cmd" class="h-8 w-8 rounded-md sh-btn-outline flex items-center justify-center" title="Search">
+ <i data-lucide="search" class="w-3.5 h-3.5"></i>
+ </button>
+ </div>
+ </header>
+
+ <!-- Mobile Drawer -->
+ <div id="mobile-nav-drawer" class="hidden fixed inset-0 z-40 lg:hidden">
+ <div class="absolute inset-0 bg-black/40" data-action="close-mobile-menu"></div>
+ <div class="relative w-64 max-w-[82vw] h-full sh-sidebar border-r p-3 flex flex-col justify-between">
+ <div>
+ <div class="flex items-center justify-between px-2 py-2 mb-2">
+ <div class="flex items-center gap-2">
+ <div class="w-6 h-6 rounded-md sh-primary-bg flex items-center justify-center">
+ <i data-lucide="command" class="w-3.5 h-3.5"></i>
+ </div>
+ <span class="font-semibold text-sm tracking-tight">Workspace</span>
+ </div>
+ <button type="button" data-action="close-mobile-menu" class="p-1 rounded-md sh-hover-muted ">
+ <i data-lucide="x" class="w-4 h-4"></i>
+ </button>
+ </div>
+ <nav id="mobile-nav-links" class="space-y-0.5"></nav>
+ </div>
+ <div id="mobile-footer-controls" class="pt-3 border-t sh-border space-y-2"></div>
+ </div>
+ </div>
+
+ <!-- Desktop Left Sidebar -->
+ <aside class="hidden lg:flex lg:flex-col w-60 shrink-0 h-screen sticky top-0 sh-sidebar border-r px-3 py-3.5 justify-between">
+ <div class="space-y-4">
+ <div class="flex items-center justify-between px-2 py-1">
+ <div class="flex items-center gap-2.5">
+ <div class="w-7 h-7 rounded-lg sh-primary-bg flex items-center justify-center shadow-xs">
+ <i data-lucide="command" class="w-3.5 h-3.5"></i>
+ </div>
+ <div class="leading-tight">
+ <div id="brand-name" class="font-semibold text-[13px] tracking-tight">个人知识库</div>
+ <div class="text-[11px] sh-text-muted">Local Workspace</div>
+ </div>
+ </div>
+ <div class="flex items-center gap-0.5">
+ <button type="button" data-action="open-theme-modal" class="h-7 w-7 rounded-md sh-hover-muted sh-text-muted flex items-center justify-center transition" title="外观与配色">
+ <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+ </button>
+ <button type="button" data-action="toggle-theme" class="h-7 w-7 rounded-md sh-hover-muted sh-text-muted flex items-center justify-center transition" title="深浅色">
+ <i data-lucide="moon" class="w-3.5 h-3.5 theme-icon-moon"></i>
+ <i data-lucide="sun" class="w-3.5 h-3.5 theme-icon-sun hidden"></i>
+ </button>
+ </div>
+ </div>
+
+ <button type="button" data-action="open-cmd" class="w-full h-8 px-2.5 rounded-md sh-btn-outline text-xs sh-text-muted flex items-center justify-between transition">
+ <span id="sidebar-search-label" class="flex items-center gap-2"><i data-lucide="search" class="w-3.5 h-3.5"></i> 全局检索...</span>
+ <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded sh-muted sh-text-muted">⌘K</kbd>
+ </button>
+
+ <div>
+ <div id="sidebar-group-label" class="px-2 pb-1.5 text-[11px] font-medium sh-text-subtle">工作区</div>
+ <nav id="desktop-nav-links" class="space-y-0.5"></nav>
+ </div>
+ </div>
+
+ <!-- Bottom Controls: Language + Theme Swatches + Backup -->
+ <div id="desktop-footer-controls" class="pt-3 border-t sh-border space-y-2.5"></div>
+ </aside>
+
+ <!-- Main Workspace -->
+ <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+ <header class="hidden lg:flex items-center justify-between h-14 px-8 border-b sh-border sticky top-0 z-20 sh-header backdrop-blur">
+ <div id="header-breadcrumb" class="flex items-center gap-2 text-sm"></div>
+ <div id="header-actions" class="flex items-center gap-2"></div>
+ </header>
+
+ <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+ <div id="view-container" class="fade-in"></div>
+ </main>
+ </div>
+
+ <!-- Global Modal -->
+ <div id="modal-root" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+ <div class="absolute inset-0 bg-black/50 backdrop-blur-[1px]" data-action="close-modal"></div>
+ <div id="modal-content" class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scroll sh-card rounded-xl shadow-xl fade-in"></div>
+ </div>
+
+ <!-- Global Command Palette -->
+ <div id="cmd-root" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[12vh] p-4">
+ <div class="absolute inset-0 bg-black/50 backdrop-blur-[1px]" data-action="close-cmd"></div>
+ <div class="relative w-full max-w-lg sh-card rounded-xl shadow-xl overflow-hidden fade-in">
+ <div class="flex items-center gap-2.5 px-3.5 h-11 border-b sh-border">
+ <i data-lucide="search" class="w-4 h-4 sh-text-subtle"></i>
+ <input id="cmd-input" type="text" placeholder="Search..." class="flex-1 bg-transparent text-sm focus:outline-none" />
+ <button type="button" data-action="close-cmd" class="text-[11px] px-1.5 py-0.5 rounded sh-muted sh-text-muted font-mono">ESC</button>
+ </div>
+ <div id="cmd-results" class="max-h-80 overflow-y-auto custom-scroll p-1.5 space-y-0.5"></div>
+ </div>
+ </div>
+
+ <!-- Toast -->
+ <div id="toast-root" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
